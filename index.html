@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 5 – A-Frame Interaction</title>
+
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <script>
+    // Hover color change
+    AFRAME.registerComponent('hover-color', {
+      init: function () {
+        const el = this.el;
+        const original = el.getAttribute('material').color;
+
+        el.addEventListener('mouseenter', () => {
+          el.setAttribute('material', 'color', '#00BFFF'); // bright sky blue
+        });
+
+        el.addEventListener('mouseleave', () => {
+          el.setAttribute('material', 'color', original);
+        });
+      }
+    });
+
+    // Click scale toggle
+    AFRAME.registerComponent('click-scale', {
+      init: function () {
+        const el = this.el;
+        let big = false;
+
+        el.addEventListener('click', () => {
+          el.setAttribute('scale', big ? '1 1 1' : '2 2 2');
+          big = !big;
+        });
+      }
+    });
+  </script>
+</head>
+
+<body>
+  <a-scene background="color: #0F172A">
+
+    <!-- Camera -->
+    <a-camera position="0 1.6 5"
+              cursor="rayOrigin: mouse"
+              raycaster="objects: .clickable">
+    </a-camera>
+
+    <!-- Lights -->
+    <a-light type="ambient" intensity="1"></a-light>
+    <a-light type="directional" position="2 3 1"></a-light>
+
+    <!-- Click Box -->
+    <a-box class="clickable"
+           position="-2 1 -4"
+           width="1.2"
+           height="1.2"
+           depth="1.2"
+           color="#FF3B30"
+           click-scale>
+    </a-box>
+
+    <!-- Hover Cylinder -->
+    <a-cylinder class="clickable"
+                position="0 1 -4"
+                radius="0.5"
+                height="1.6"
+                color="#34C759"
+                hover-color>
+    </a-cylinder>
+
+    <!-- Rotating Torus -->
+    <a-torus position="2 1.2 -4"
+             radius="0.7"
+             radius-tubular="0.22"
+             color="#FFD60A"
+             animation="property: rotation; to: 0 360 0; loop: true; dur: 2200">
+    </a-torus>
+
+    <!-- ✅ Attractive Ground (Clearly Visible) -->
+    <a-plane position="0 0 -4"
+             rotation="-90 0 0"
+             width="8"
+             height="10"
+             color="#8ECAE6">
+    </a-plane>
+
+  </a-scene>
+</body>
+</html>
